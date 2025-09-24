@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教学demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .solar-system {
+            position: relative;
+            width: 800px;
+            height: 800px;
+        }
+
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffd200, #f7b700, #ff9d00);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #ff9d00, 0 0 100px #ff5500;
+            z-index: 10;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .mercury-orbit {
+            width: 120px;
+            height: 120px;
+        }
+
+        .mercury {
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(to right, #a9a9a9, #696969);
+            top: 0;
+            left: 50%;
+        }
+
+        .venus-orbit {
+            width: 180px;
+            height: 180px;
+        }
+
+        .venus {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(to right, #e39e1c, #b87333);
+            top: 0;
+            left: 50%;
+        }
+
+        .earth-orbit {
+            width: 260px;
+            height: 260px;
+        }
+
+        .earth {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(to right, #3366cc, #003366);
+            top: 0;
+            left: 50%;
+        }
+
+        .mars-orbit {
+            width: 340px;
+            height: 340px;
+        }
+
+        .mars {
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(to right, #cc6600, #993300);
+            top: 0;
+            left: 50%;
+        }
+
+        .jupiter-orbit {
+            width: 440px;
+            height: 440px;
+        }
+
+        .jupiter {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(to right, #d8ca9d, #c1a96f);
+            top: 0;
+            left: 50%;
+        }
+
+        .saturn-orbit {
+            width: 540px;
+            height: 540px;
+        }
+
+        .saturn {
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(to right, #e3e0c0, #d0c89a);
+            top: 0;
+            left: 50%;
+        }
+
+        .saturn-ring {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(210, 180, 140, 0.8);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(75deg);
+        }
+
+        .uranus-orbit {
+            width: 640px;
+            height: 640px;
+        }
+
+        .uranus {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(to right, #b0c4de, #87ceeb);
+            top: 0;
+            left: 50%;
+        }
+
+        .neptune-orbit {
+            width: 740px;
+            height: 740px;
+        }
+
+        .neptune {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(to right, #4169e1, #00008b);
+            top: 0;
+            left: 50%;
+        }
+
+        .title {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        button {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            color: #333;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .info {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">太阳系行星运转模拟</div>
+        <div class="info">点击按钮控制动画</div>
+        <div class="solar-system">
+            <div class="sun"></div>
+            
+            <div class="orbit mercury-orbit">
+                <div class="planet mercury"></div>
+            </div>
+            
+            <div class="orbit venus-orbit">
+                <div class="planet venus"></div>
+            </div>
+            
+            <div class="orbit earth-orbit">
+                <div class="planet earth"></div>
+            </div>
+            
+            <div class="orbit mars-orbit">
+                <div class="planet mars"></div>
+            </div>
+            
+            <div class="orbit jupiter-orbit">
+                <div class="planet jupiter"></div>
+            </div>
+            
+            <div class="orbit saturn-orbit">
+                <div class="planet saturn">
+                    <div class="saturn-ring"></div>
+                </div>
+            </div>
+            
+            <div class="orbit uranus-orbit">
+                <div class="planet uranus"></div>
+            </div>
+            
+            <div class="orbit neptune-orbit">
+                <div class="planet neptune"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn">开始</button>
+            <button id="pauseBtn">暂停</button>
+            <button id="resetBtn">重置</button>
+        </div>
+    </div>
+
+    <script>
+        // 获取所有行星轨道和行星元素
+        const orbits = {
+            mercury: document.querySelector('.mercury-orbit'),
+            venus: document.querySelector('.venus-orbit'),
+            earth: document.querySelector('.earth-orbit'),
+            mars: document.querySelector('.mars-orbit'),
+            jupiter: document.querySelector('.jupiter-orbit'),
+            saturn: document.querySelector('.saturn-orbit'),
+            uranus: document.querySelector('.uranus-orbit'),
+            neptune: document.querySelector('.neptune-orbit')
+        };
+        
+        const planets = {
+            mercury: document.querySelector('.mercury'),
+            venus: document.querySelector('.venus'),
+            earth: document.querySelector('.earth'),
+            mars: document.querySelector('.mars'),
+            jupiter: document.querySelector('.jupiter'),
+            saturn: document.querySelector('.saturn'),
+            uranus: document.querySelector('.uranus'),
+            neptune: document.querySelector('.neptune')
+        };
+        
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // 动画状态
+        let animationId = null;
+        let isAnimating = false;
+        let startTime = null;
+        let pausedTime = 0;
+        
+        // 行星运转周期（相对地球年）
+        const periods = {
+            mercury: 0.24,
+            venus: 0.62,
+            earth: 1,
+            mars: 1.88,
+            jupiter: 11.86,
+            saturn: 29.46,
+            uranus: 84.01,
+            neptune: 164.8
+        };
+        
+        // 开始动画
+        function startAnimation() {
+            if (isAnimating) return;
+            
+            isAnimating = true;
+            if (!startTime) {
+                startTime = Date.now() - pausedTime;
+            }
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                
+                // 更新每个行星的位置
+                for (const planetName in planets) {
+                    const planet = planets[planetName];
+                    const orbit = orbits[planetName];
+                    const period = periods[planetName] || 1;
+                    
+                    // 计算角度（每秒转一圈为基准）
+                    const angle = (elapsed / 1000) * (2 * Math.PI) / period;
+                    
+                    // 计算行星位置
+                    const orbitWidth = orbit.offsetWidth;
+                    const orbitRadius = orbitWidth / 2;
+                    const x = orbitRadius * Math.sin(angle);  // 使用sin和cos确保行星在轨道上
+                    const y = orbitRadius * Math.cos(angle);
+                    
+                    // 设置行星位置
+                    planet.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                    
+                    // 特殊处理土星环
+                    if (planetName === 'saturn') {
+                        const ring = planet.querySelector('.saturn-ring');
+                        ring.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotateX(75deg)`;
+                    }
+                }
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // 暂停动画
+        function pauseAnimation() {
+            if (!isAnimating) return;
+            
+            isAnimating = false;
+            pausedTime = Date.now() - startTime;
+            cancelAnimationFrame(animationId);
+        }
+        
+        // 重置动画
+        function resetAnimation() {
+            isAnimating = false;
+            startTime = null;
+            pausedTime = 0;
+            cancelAnimationFrame(animationId);
+            
+            // 重置所有行星位置
+            for (const planetName in planets) {
+                const planet = planets[planetName];
+                planet.style.transform = 'translate(-50%, -50%)';
+                
+                if (planetName === 'saturn') {
+                    const ring = planet.querySelector('.saturn-ring');
+                    ring.style.transform = 'translate(-50%, -50%) rotateX(75deg)';
+                }
+            }
+        }
+        
+        // 初始化行星位置
+        function initPlanets() {
+            for (const planetName in planets) {
+                const planet = planets[planetName];
+                planet.style.transform = 'translate(-50%, -50%)';
+                
+                if (planetName === 'saturn') {
+                    const ring = planet.querySelector('.saturn-ring');
+                    ring.style.transform = 'translate(-50%, -50%) rotateX(75deg)';
+                }
+            }
+        }
+        
+        // 绑定事件监听器
+        startBtn.addEventListener('click', startAnimation);
+        pauseBtn.addEventListener('click', pauseAnimation);
+        resetBtn.addEventListener('click', resetAnimation);
+        
+        // 初始化行星位置
+        window.addEventListener('load', initPlanets);
+    </script>
+</body>
+</html>
